@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "miwha"
+version = "1.0.0"
+description = "WhatsApp Gateway modular para agentes MCP"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "neonize>=0.1.0",
+    "faster-whisper>=1.0.0",
+]
+
+[project.optional-dependencies]
+voice = ["faster-whisper>=1.0.0"]
+
+[project.scripts]
+miwha = "mwmcp.cli:main"
+miwha-pair = "mwmcp.pairing:run"
+miwha-mcp = "mwmcp.mcp_server:run"
+miwha-capture = "mwmcp.capture_daemon:run"
+miwha-voice = "mwmcp.voice_handler:run"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mwmcp*"]

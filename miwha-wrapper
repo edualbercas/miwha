@@ -1,0 +1,19 @@
+#!/bin/bash
+# miwha wrapper - ejecuta miwha desde cualquier directorio
+# Uso: miwha-wrapper <comando> [args...]
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+VENV_PYTHON="$SCRIPT_DIR/venv/bin/python"
+
+if [[ ! -f "$VENV_PYTHON" ]]; then
+    echo "Error: venv no encontrado en $SCRIPT_DIR/venv"
+    echo "Ejecuta: pip install -e . dentro de $SCRIPT_DIR"
+    exit 1
+fi
+
+# Exportar variables por defecto si no están seteadas
+export NEONIZE_DB="${NEONIZE_DB:-$SCRIPT_DIR/bot.db}"
+export INBOX_DB="${INBOX_DB:-$SCRIPT_DIR/inbox.db}"
+export FFMPEG_BIN="${FFMPEG_BIN:-/usr/bin/ffmpeg}"
+
+exec "$VENV_PYTHON" -m mwmcp.cli "$@"
