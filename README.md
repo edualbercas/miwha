@@ -26,7 +26,7 @@ The standard `neonize`/`whatsmeow` does **not** provide:
 
 ```bash
 # Navigate to the project directory:
-cd /home/eduardo/.nanobot/workspace/miwha
+cd /path/to/miwha
 
 # Create the virtual environment (required for the wrapper):
 python3 -m venv venv
@@ -52,7 +52,7 @@ The project includes a `miwha-wrapper` script. It allows you to run `miwha` comm
 
 ```bash
 # Example: Run the MCP server from anywhere using the wrapper
-/home/eduardo/.nanobot/workspace/miwha/miwha-wrapper mcp
+/path/to/miwha/miwha-wrapper mcp
 ```
 
 ---
@@ -113,9 +113,9 @@ Configure in `claude_desktop_config.json` (macOS: `~/Library/Application Support
 {
   "mcpServers": {
     "miwha": {
-      "command": "/home/eduardo/.nanobot/workspace/miwha/miwha-wrapper",
+      "command": "/path/to/miwha/miwha-wrapper",
       "args": ["mcp"],
-      "cwd": "/home/eduardo/.nanobot/workspace/miwha"
+      "cwd": "/path/to/miwha"
     }
   }
 }
@@ -127,9 +127,9 @@ Restart Claude Desktop. Use `/mcp` in chat to see available tools.
 # ~/.config/hermes/config.yaml
 mcp_servers:
   miwha:
-    command: "/home/eduardo/.nanobot/workspace/miwha/miwha-wrapper"
+    command: "/path/to/miwha/miwha-wrapper"
     args: ["mcp"]
-    cwd: "/home/eduardo/.nanobot/workspace/miwha"
+    cwd: "/path/to/miwha"
 ```
 
 #### **Cursor / Windsurf**
@@ -139,9 +139,9 @@ In settings JSON:
   "mcp": {
     "servers": {
       "miwha": {
-        "command": "/home/eduardo/.nanobot/workspace/miwha/miwha-wrapper",
+        "command": "/path/to/miwha/miwha-wrapper",
         "args": ["mcp"],
-        "cwd": "/home/eduardo/.nanobot/workspace/miwha"
+        "cwd": "/path/to/miwha"
       }
     }
   }
@@ -151,7 +151,7 @@ In settings JSON:
 #### **Manual test (direct stdio)**
 ```bash
 # From the project directory (databases are created and used there)
-cd /home/eduardo/.nanobot/workspace/miwha
+cd /path/to/miwha
 echo '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"whatsapp_send","arguments":{"to":"+5491178435034","message":"Test"}}}' | ./miwha-wrapper mcp
 
 # Or interactive (Ctrl+D to exit)
@@ -195,7 +195,7 @@ Requires `faster-whisper` and `ffmpeg`. Default model: `base` (~140 MB first run
 
 **Example:**
 ```bash
-NEONIZE_DB=/safe/bot.db INBOX_DB=/safe/inbox.db miwha-mcp
+NEONIZE_DB=/custom/path/bot.db INBOX_DB=/custom/path/inbox.db miwha-mcp
 ```
 
 ---
