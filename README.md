@@ -189,7 +189,7 @@ NEONIZE_DB=/safe/bot.db INBOX_DB=/safe/inbox.db miwha-mcp
 ## 📖 Library Usage (Python)
 
 ```python
-from miwha.core import WhatsAppClient
+from mwmcp.core import WhatsAppClient
 
 client = WhatsAppClient()
 await client.connect()
@@ -211,19 +211,41 @@ contacts = client.get_contacts(limit=50)
 client.add_contact(phone="+5491123456789", name="Juan")
 ```
 
+**Default database locations (when env vars not set):**
+- `NEONIZE_DB` / `DB_PATH` → `./bot.db` (current working directory)
+- `INBOX_DB` → `./inbox.db` (current working directory)
+
+The wrapper `miwha-wrapper` automatically sets these to the project directory (`$SCRIPT_DIR/bot.db`, `$SCRIPT_DIR/inbox.db`) so databases are created there regardless of where you run the command from.
+
 ---
 
 ## 🗂️ Project Structure
 
 ```
-miwha/
-├── core.py           # Shared core: client, inbox, LID→PN
-├── mcp_server.py     # MCP stdio server (JSON-RPC 2.0)
-├── capture_daemon.py # Standalone capture daemon
-├── voice_handler.py  # Voice transcription (optional)
-├── pairing.py        # Initial pairing setup
-└── cli.py            # Unified entry points (miwha, miwha-pair, etc.)
+miwha/                    # Repo root / PyPI package name
+├── miwha-wrapper         # Wrapper script (uses local venv + project DB paths)
+├── pyproject.toml        # Package metadata, entry points, build config
+├── requirements.txt      # Quick dependency install: pip install -r requirements.txt
+├── .gitignore
+├── README.md
+└── mwmcp/                # Internal Python package (installed as 'miwha')
+    ├── __init__.py       # Public API: from mwmcp.core import WhatsAppClient
+    ├── core.py           # Shared core: client, inbox, LID→PN
+    ├── mcp_server.py     # MCP stdio server (JSON-RPC 2.0)
+    ├── capture_daemon.py # Standalone capture daemon
+    ├── voice_handler.py  # Voice transcription (optional)
+    ├── pairing.py        # Initial pairing setup
+    └── cli.py            # Unified entry points (miwha, miwha-pair, etc.)
 ```
+
+**CLI commands installed by pip:**
+| Command | Module |
+|---------|--------|
+| `miwha` | `mwmcp.cli:main` |
+| `miwha-pair` | `mwmcp.pairing:run` |
+| `miwha-mcp` | `mwmcp.mcp_server:run` |
+| `miwha-capture` | `mwmcp.capture_daemon:run` |
+| `miwha-voice` | `mwmcp.voice_handler:run` |
 
 ---
 
