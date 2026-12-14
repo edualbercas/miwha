@@ -76,32 +76,28 @@ miwha-mcp
 Exposes tools via JSON-RPC 2.0 over stdio. Compatible with Claude, Hermes, etc.
 
 **Multimedia & Documents:**  
-The MCP tools support sending and receiving images, videos, audio (voice notes), and documents (PDF, etc.). Received media is downloaded and saved locally; paths are returned in message objects.
+The agent can send images (`whatsapp_send_image`), documents/files (`whatsapp_send_file` — works for PDFs, videos, audio by setting appropriate MIME type), and receive all media types. Received media is downloaded and saved locally; file paths are returned in message objects.
 
 **Status (Estados):**  
-- `whatsapp_get_status` — Retrieve your contacts' status updates (24h stories)  
-- `whatsapp_post_status` — Post text, image, or video status
+The agent can read status updates by fetching messages from the status JID, and post status by sending media/text to the status broadcast JID using the existing send tools.
 
 **Self-chat (Notas personales):**  
-- `whatsapp_send_self` — Send messages to your own WhatsApp number (saved messages / "Message yourself" chat). Useful as a scratchpad, quick notes, or to transfer files between devices.
+The agent can use `whatsapp_send` to your own number (the "Message yourself" chat). Useful as a scratchpad, quick notes, or to transfer files between devices.
 
-**Available tools:**
+**Available tools (MCP server exposes):**
 | Tool | Description |
 |-------------|-------------|
 | `whatsapp_send` | Send text (phone or JID) |
 | `whatsapp_send_image` | Send image (local path or URL) |
-| `whatsapp_send_video` | Send video (local path or URL) |
-| `whatsapp_send_audio` | Send audio/voice note (local path or URL) |
-| `whatsapp_send_file` | Send document (PDF, etc.) |
+| `whatsapp_send_file` | Send document/file (PDF, etc.) |
 | `whatsapp_get_messages` | Read last N messages (chat/direction filter, includes media) |
 | `whatsapp_list_chats` | List unique chats |
 | `whatsapp_get_contacts` | Get contacts (instant, via local SQLite) |
 | `whatsapp_sync` | Force sync: fetch contacts from WhatsApp and save to SQLite |
 | `whatsapp_add_contact` | Add contact manually (name → JID/phone) |
 | `whatsapp_reply` | Reply to an existing conversation |
-| `whatsapp_get_status` | Get status updates (24h stories) |
-| `whatsapp_post_status` | Post status (text/image/video) |
-| `whatsapp_send_self` | Send message to self (Self-chat / notes) |
+
+> **Note**: The agent can compose higher-level actions using these tools. For example: send video/audio via `whatsapp_send_file` with appropriate MIME type; post status by sending to status JID; use self-chat by sending to own number.
 
 **Usage example (stdio):**
 ```json
