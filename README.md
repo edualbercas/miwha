@@ -14,6 +14,9 @@ The standard `neonize`/`whatsmeow` does **not** provide:
 - ☎️ **Readable contacts** → Automatic JID/LID to phone number resolution
 - 💬 **MCP Server (stdio)** → 8 JSON-RPC 2.0 tools for LLM agents
 - 🎙️ **Voice transcription** → faster-whisper + ffmpeg (optional)
+- 📷 **Multimedia & documents** → Send/receive images, videos, audio, documents
+- 📝 **Status (estados)** → Read and post WhatsApp status updates
+- 💭 **Self-chat** → Use your own chat as notes/scratchpad (message yourself)
 
 ---
 
@@ -72,18 +75,33 @@ miwha-mcp
 ```
 Exposes tools via JSON-RPC 2.0 over stdio. Compatible with Claude, Hermes, etc.
 
+**Multimedia & Documents:**  
+The MCP tools support sending and receiving images, videos, audio (voice notes), and documents (PDF, etc.). Received media is downloaded and saved locally; paths are returned in message objects.
+
+**Status (Estados):**  
+- `whatsapp_get_status` — Retrieve your contacts' status updates (24h stories)  
+- `whatsapp_post_status` — Post text, image, or video status
+
+**Self-chat (Notas personales):**  
+- `whatsapp_send_self` — Send messages to your own WhatsApp number (saved messages / "Message yourself" chat). Useful as a scratchpad, quick notes, or to transfer files between devices.
+
 **Available tools:**
 | Tool | Description |
 |-------------|-------------|
 | `whatsapp_send` | Send text (phone or JID) |
 | `whatsapp_send_image` | Send image (local path or URL) |
-| `whatsapp_send_file` | Send document |
-| `whatsapp_get_messages` | Read the last N messages (chat/direction filter) |
+| `whatsapp_send_video` | Send video (local path or URL) |
+| `whatsapp_send_audio` | Send audio/voice note (local path or URL) |
+| `whatsapp_send_file` | Send document (PDF, etc.) |
+| `whatsapp_get_messages` | Read last N messages (chat/direction filter, includes media) |
 | `whatsapp_list_chats` | List unique chats |
 | `whatsapp_get_contacts` | Get contacts (instant, via local SQLite) |
 | `whatsapp_sync` | Force sync: fetch contacts from WhatsApp and save to SQLite |
 | `whatsapp_add_contact` | Add contact manually (name → JID/phone) |
 | `whatsapp_reply` | Reply to an existing conversation |
+| `whatsapp_get_status` | Get status updates (24h stories) |
+| `whatsapp_post_status` | Post status (text/image/video) |
+| `whatsapp_send_self` | Send message to self (Self-chat / notes) |
 
 **Usage example (stdio):**
 ```json
